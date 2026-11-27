@@ -164,7 +164,18 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
 .gap-control input:checked { background: #744cc0; border-color: #744cc0; }
 .gap-control input:checked::before { left: 1.15rem; background: #fff; }
 
-.page-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+.page-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .35rem;
+  block-size: 7rem;
+  padding: .35rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b8a4d5 #f4effa;
+}
 .page-choice {
   display: flex;
   align-items: center;
@@ -312,6 +323,16 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   .tool-card { padding: .8rem; }
 }
 
+@media (min-width: 651px) and (max-height: 820px) {
+  .header-content { min-height: 3.5rem; }
+  .page { margin-top: 1.35rem; }
+  .intro { margin-bottom: 1.05rem; }
+  .intro h1 { font-size: clamp(2.45rem, 4.8vw, 3.25rem); }
+  .tools { gap: .7rem; }
+  .tool-card { padding: .8rem; }
+  .page-list { block-size: clamp(4.25rem, calc(100svh - 40.75rem), 7rem); }
+}
+
 @media (max-width: 650px) {
   .header-content { min-height: 3.6rem; }
   .page { margin-top: 1.55rem; }
@@ -327,15 +348,15 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   .custom-color { margin: 0; min-width: 0; }
   .gap-control { margin: 0; padding: 0 0 0 .45rem; border: 0; }
   .gap-text small { display: none; }
-  .artwork { order: 1; }
+  .artwork { order: 2; }
   .artwork-bar { padding-left: .8rem; min-height: 3.25rem; }
   .artwork-stage { min-height: 14rem; }
-  .pages-card { order: 2; }
-  .page-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pages-card { order: 3; }
+  .page-list { grid-template-columns: repeat(3, minmax(0, 1fr)); block-size: 4.8rem; }
   .page-choice { flex-direction: column; justify-content: center; gap: .3rem; line-height: 1.2; text-align: center; padding: .4rem .25rem; }
   .page-choice img { width: 3.25rem; height: 2.6rem; }
   .page-choice[aria-pressed="true"] svg { display: none; }
-  .template-link { order: 3; }
+  .template-link { order: 1; }
 }
 
 @media (max-width: 520px) {

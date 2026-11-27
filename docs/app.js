@@ -250,6 +250,7 @@ photoFile.addEventListener('change', async () => {
     const title = file.name.replace(/\.[^.]+$/, '').trim() || 'My photo';
     const page = { title, src, image, paint: [] };
     addPage(page);
+    pageList.scrollTop = pageList.scrollHeight;
     await loadPage(page);
     uploadStatus.textContent = '';
   } catch {
