@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Moonlit Garden",
+    "src": "assets/moonlit-garden.png",
+    "description": "A crescent moon and stars above rolling hills and wildflowers."
+  },
+  {
+    "title": "Under the Tide",
+    "src": "assets/under-the-tide.png",
+    "description": "A tropical fish, bubbles, and a seashell below the waves."
+  },
+  {
+    "title": "Little Orbits",
+    "src": "assets/little-orbits.png",
+    "description": "A rocket flies past a ringed planet and stars."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "name": "fabricjs-floodfill",
+  "version": "0.1.0",
+  "description": "A contour-aware paint bucket for existing Fabric.js canvases.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "src/",
+    "dist/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codingdudecom/fabricjs-floodfill.git"
+  },
+  "homepage": "https://codingdudecom.github.io/fabricjs-floodfill/",
+  "bugs": "https://github.com/codingdudecom/fabricjs-floodfill/issues",
+  "keywords": [
+    "fabricjs",
+    "flood-fill",
+    "paint-bucket",
+    "canvas",
+    "coloring"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "browser:fixtures": "node scripts/browser-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "1.2.157",
+    "esbuild": "0.27.7",
+    "fabric": "7.4.0"
+  }
+}
