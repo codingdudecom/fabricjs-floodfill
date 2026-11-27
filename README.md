@@ -8,6 +8,28 @@ A paint bucket for existing Fabric.js canvases. Click inside a contour to recolo
 
 ## Install
 
+### Use a script tag
+
+Copy [`floodfill.global.js`](docs/assets/floodfill.global.js) into your site. Load it after your existing Fabric.js script and use `FabricFloodFill.createFloodFill` with your existing canvas.
+
+```html
+<script src="./floodfill.global.js"></script>
+<script>
+  const bucket = FabricFloodFill.createFloodFill(canvas, {
+    ImageClass: fabric.FabricImage || fabric.Image
+  });
+
+  canvas.on('mouse:down', function ({ e }) {
+    if (e.button > 0) return;
+    bucket.fillFromEvent(e, '#a78bfa');
+  });
+</script>
+```
+
+The script also ships in the npm package at `dist/floodfill.global.js`. When GitHub Pages is published, you can load the [hosted script](https://codingdudecom.github.io/fabricjs-floodfill/assets/floodfill.global.js).
+
+### Use a package or ES module
+
 Install from the GitHub repository. Keep the Fabric.js version your app already uses. The library has zero runtime dependencies and exposes ESM, CommonJS, and TypeScript declarations.
 
 ```bash

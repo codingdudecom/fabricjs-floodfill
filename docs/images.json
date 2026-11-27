@@ -1,5 +1,25 @@
 [
   {
+    "title": "Cute Cat",
+    "src": "assets/cat-heart.jpg",
+    "description": "A cute cat and heart pattern."
+  },
+  {
+    "title": "Wood Sign Fish",
+    "src": "assets/fish-wood-sign.png",
+    "description": "A wood sign and fish pattern."
+  },
+  {
+    "title": "Flowers and Wood Sign",
+    "src": "assets/flower-wood-sign.jpg",
+    "description": "A flower pattern with a wood sign and name."
+  },
+  {
+    "title": "Unicorn",
+    "src": "assets/unicorn.png",
+    "description": "A cute cartoon unicorn."
+  },
+  {
     "title": "Moonlit Garden",
     "src": "assets/moonlit-garden.png",
     "description": "A crescent moon and stars above rolling hills and wildflowers."
