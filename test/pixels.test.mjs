@@ -8,6 +8,7 @@ const colors = {
   '#': [0, 0, 0, 255],
   '+': [175, 175, 175, 255],
   't': [120, 80, 60, 0],
+  'z': [0, 0, 0, 0],
   'a': [0, 0, 0, 85]
 };
 const strict = { tolerance: 0, edgeTolerance: 0 };
@@ -78,15 +79,31 @@ test('color tolerance is relative to the original seed and softens only adjacent
   assert.equal(floodFillPixels(source, 0, 0, red, { tolerance: 80 }).pixelCount, 8);
 });
 
-test('ignores RGB hidden by alpha and paints a soft edge against transparent line art', () => {
-  const source = bitmap(['.ta#t']);
+test('ignores RGB hidden by alpha and can paint a soft edge against transparent line art', () => {
+  const source = bitmap(['.za#t']);
   // A native canvas normally clears hidden RGB, but raw ImageData can retain it.
   source.data.set([225, 230, 99, 0], 0);
   const patch = floodFillPixels(source, 0, 0, red);
   assert.equal(patch.pixelCount, 2);
   assert.deepEqual(pixel(patch, 1, 0), red);
-  assert.ok(pixel(patch, 2, 0)[3] > 0 && pixel(patch, 2, 0)[3] < 255);
+  assert.equal(pixel(patch, 2, 0)[3], 0);
   assert.equal(pixel(patch, 4, 0)[3], 0);
+
+  const unprotected = floodFillPixels(source, 0, 0, red, { ignoreBlack: false });
+  assert.ok(pixel(unprotected, 2, 0)[3] > 0 && pixel(unprotected, 2, 0)[3] < 255);
+});
+
+test('protects black seeds and blocks fills through black even at maximum tolerance', () => {
+  const source = bitmap(['.#.']);
+  const options = { tolerance: 255, gapClose: 4 };
+  assert.equal(floodFillPixels(source, 1, 0, red, options), null);
+  const patch = floodFillPixels(source, 0, 0, red, options);
+  assert.equal(patch.pixelCount, 1);
+  assert.equal(pixel(patch, 1, 0)[3], 0);
+  assert.equal(pixel(patch, 2, 0)[3], 0);
+  assert.deepEqual(pixel(floodFillPixels(source, 1, 0, red, {
+    ...strict, ignoreBlack: false
+  }), 1, 0), red);
 });
 
 test('returns null for out-of-bounds, transparent, or same-color fills', () => {
@@ -125,7 +142,7 @@ test('scanline connectivity matches a reference search over irregular regions', 
       }
     }
 
-    const patch = floodFillPixels(bitmap(rows), x, y, red, strict);
+    const patch = floodFillPixels(bitmap(rows), x, y, red, { ...strict, ignoreBlack: false });
     assert.equal(patch.pixelCount, seen.size);
     for (let row = 0; row < height; row += 1) {
       for (let column = 0; column < width; column += 1) {

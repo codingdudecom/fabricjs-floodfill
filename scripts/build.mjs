@@ -48,7 +48,7 @@ await Promise.all([
 ]);
 
 const lucide = JSON.parse(await readFile(new URL('node_modules/@iconify-json/lucide/icons.json', root), 'utf8'));
-const icons = ['paint-bucket', 'undo-2', 'rotate-ccw', 'download', 'images', 'image-up', 'external-link', 'droplet', 'check', 'sparkles', 'code-xml'];
+const icons = ['paint-bucket', 'undo-2', 'rotate-ccw', 'download', 'images', 'image-up', 'external-link', 'droplet', 'check', 'sparkles', 'code-xml', 'settings'];
 const symbols = icons.map(name => {
   const icon = lucide.icons[name];
   const width = icon.width ?? lucide.width ?? 24;

@@ -11,6 +11,8 @@ const palettes = [
 const swatches = document.querySelector('#swatches');
 const colorInput = document.querySelector('#color-input');
 const colorValue = document.querySelector('#color-value');
+const fillSettings = document.querySelector('#fill-settings');
+const ignoreBlack = document.querySelector('#ignore-black');
 const gapClose = document.querySelector('#gap-close');
 const pageList = document.querySelector('#page-list');
 const uploadPhoto = document.querySelector('#upload-photo');
@@ -70,6 +72,15 @@ for (const [name, color] of palettes) {
 selectColor(colorInput.value);
 colorInput.addEventListener('input', () => selectColor(colorInput.value));
 
+document.addEventListener('click', event => {
+  if (fillSettings.open && !fillSettings.contains(event.target)) fillSettings.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !fillSettings.open) return;
+  fillSettings.open = false;
+  fillSettings.querySelector('summary').focus();
+});
+
 function updateActions() {
   const hasPaint = Boolean(activePage?.paint.length);
   undo.disabled = !hasPaint;
@@ -84,7 +95,10 @@ function announce(text) {
 canvas.on('mouse:down', ({ e }) => {
   if (!activePage || (typeof e.button === 'number' && e.button !== 0)) return;
   try {
-    const result = bucket.fillFromEvent(e, colorInput.value, { gapClose: gapClose.checked ? 4 : 0 });
+    const result = bucket.fillFromEvent(e, colorInput.value, {
+      ignoreBlack: ignoreBlack.checked,
+      gapClose: gapClose.checked ? 4 : 0
+    });
     if (!result) return;
     activePage.paint.push(result.image);
     updateActions();

@@ -6,6 +6,8 @@ export interface PixelSource {
 }
 
 export interface PixelFillOptions {
+  /** Protect visible pixels with RGB (0, 0, 0) from fills. Default true. */
+  ignoreBlack?: boolean;
   /** Maximum RGBA channel difference from the clicked pixel, 0–255. Default 24. */
   tolerance?: number;
   /** Extra range for softening the edge of the region, 0–255. Default 128. */

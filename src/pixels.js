@@ -24,6 +24,7 @@ export function floodFillPixels(source, x, y, color, options = {}) {
   const tolerance = boundedOption(options.tolerance, 24, 255, 'tolerance');
   const edgeTolerance = boundedOption(options.edgeTolerance, 128, 255, 'edgeTolerance');
   const gapClose = boundedOption(options.gapClose, 0, 16, 'gapClose');
+  const ignoreBlack = options.ignoreBlack ?? true;
   x = Math.floor(x);
   y = Math.floor(y);
   if (!Number.isFinite(x) || !Number.isFinite(y) ||
@@ -33,6 +34,8 @@ export function floodFillPixels(source, x, y, color, options = {}) {
 
   const seed = y * width + x;
   const seedOffset = seed * 4;
+  if (ignoreBlack && isVisibleBlack(data, seedOffset)) return null;
+
   const red = data[seedOffset];
   const green = data[seedOffset + 1];
   const blue = data[seedOffset + 2];
@@ -72,7 +75,9 @@ export function floodFillPixels(source, x, y, color, options = {}) {
 
   function classify(index) {
     if (state[index] === 0) {
-      state[index] = difference(index * 4) <= tolerance ? OPEN : WALL;
+      const offset = index * 4;
+      const protectedBlack = ignoreBlack && isVisibleBlack(data, offset);
+      state[index] = !protectedBlack && difference(offset) <= tolerance ? OPEN : WALL;
     }
     return state[index];
   }
@@ -175,6 +180,7 @@ export function floodFillPixels(source, x, y, color, options = {}) {
       } else if (edgeTolerance > 0 && classify(index) === WALL &&
           hasNeighbor(state, width, height, column, row, FILLED, 255)) {
         const offset = index * 4;
+        if (ignoreBlack && isVisibleBlack(data, offset)) continue;
         const limit = Math.min(255, tolerance + edgeTolerance);
         const delta = difference(offset);
         if (delta >= limit) continue;
@@ -204,6 +210,11 @@ export function floodFillPixels(source, x, y, color, options = {}) {
   }
 
   return { x: left, y: top, width: patchWidth, height: patchHeight, data: patch, pixelCount, edgePixelCount };
+}
+
+function isVisibleBlack(data, offset) {
+  return data[offset] === 0 && data[offset + 1] === 0 &&
+    data[offset + 2] === 0 && data[offset + 3] > 0;
 }
 
 function boundedOption(value, fallback, max, name) {

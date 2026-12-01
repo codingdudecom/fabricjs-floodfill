@@ -78,7 +78,7 @@ if (result) {
 | `bucket.fillAt({ x, y }, color, options?)` | Uses logical viewport coordinates, measured in Fabric canvas units from the visible top-left. Accepts a CSS color and returns `{ image, bounds, pixelCount, edgePixelCount }`. Bounds are in scene coordinates. |
 | `floodFillPixels(source, x, y, rgba, options?)` | Runs the pixel algorithm without Fabric. Accepts a bitmap with `width`, `height`, and RGBA `data`, such as `ImageData`. Returns a cropped patch with `x`, `y`, `width`, `height`, `data`, and the two pixel counts. The input bitmap is unchanged. |
 
-A fill that starts outside the canvas, uses a transparent color, or matches the seed’s existing opaque color returns `null`. Each successful Fabric fill adds a non-interactive image to the object stack. The host app owns undo, redo, and saving.
+A fill that starts outside the canvas, starts on a protected black pixel, uses a transparent color, or matches the seed’s existing opaque color returns `null`. Each successful Fabric fill adds a non-interactive image to the object stack. The host app owns undo, redo, and saving.
 
 ### Fill settings
 
@@ -86,6 +86,7 @@ A fill that starts outside the canvas, uses a transparent color, or matches the 
 | --- | ---: | --- |
 | `tolerance` | `24` | Maximum channel difference from the clicked pixel. Raise it to include near-matching shades. Accepts `0–255`. |
 | `edgeTolerance` | `128` | Extends color into nearby softened edge pixels while preserving their shading. Set `0` for hard edges. Accepts `0–255`. |
+| `ignoreBlack` | `true` | Treats visible pixels with RGB `(0, 0, 0)` as protected contours, including during edge softening. Set `false` to allow recoloring them. |
 | `gapClose` | `0` | Bridges small breaks in contours without drawing a new line. Start near `2–4` for scanned art. The approximate gap size is measured in sampled pixels and depends on the shape of the opening. Accepts `0–16`. |
 | `multiplier` | `1` | Samples the Fabric snapshot at a higher resolution to retain thin details or produce sharper paint at higher DPI. It also increases the number of pixels processed. Accepts `1–4` on the Fabric adapter. |
 
@@ -95,7 +96,7 @@ The bucket uses a scanline fill with four-way connectivity. Selection handles ar
 
 The static demo in `docs/` ships with its Fabric build, Lucide icons, and three starter coloring pages. To try the checked-in preview over HTTP, run `npm run dev` and open [the local preview](http://127.0.0.1:4173/fabricjs-floodfill/). After changing library source or preview dependencies, run `npm ci` to install dependencies and rebuild the demo assets, or `npm run build` if dependencies are already installed.
 
-Use **Upload photo** to color your own image in the preview. FileReader opens the selected file in your browser. Use **Download** to save the current page and its fills as a PNG at the preview’s canvas resolution. Imported photos and their edits are kept until you reload or close the page.
+Open the gear beside **Colors** to find **Ignore black** and **Close small gaps**. **Ignore black** starts on. Turn it off to color black areas. Use **Upload photo** to color your own image in the preview. FileReader opens the selected file in your browser. Use **Download** to save the current page and its fills as a PNG at the preview’s canvas resolution. Imported photos and their edits are kept until you reload or close the page.
 
 After you push the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select your default branch and the **`/docs`** folder, then save. Once GitHub finishes the deployment, open [the GitHub Pages preview](https://codingdudecom.github.io/fabricjs-floodfill/). [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

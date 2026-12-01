@@ -30,16 +30,29 @@
     <div class="workspace">
       <aside class="tools" aria-label="Coloring tools">
         <section class="tool-card palette-card" aria-labelledby="color-heading">
-          <h2 id="color-heading"><svg aria-hidden="true"><use href="./assets/lucide.svg#droplet"></use></svg> Colors</h2>
+          <div class="palette-heading">
+            <h2 id="color-heading"><svg aria-hidden="true"><use href="./assets/lucide.svg#droplet"></use></svg> Colors</h2>
+            <details class="fill-settings" id="fill-settings">
+              <summary aria-label="Fill settings" title="Fill settings">
+                <svg aria-hidden="true"><use href="./assets/lucide.svg#settings"></use></svg>
+              </summary>
+              <div class="fill-settings-panel">
+                <label class="fill-control">
+                  <span class="fill-control-text">Ignore black <small>Protect black outlines</small></span>
+                  <input type="checkbox" id="ignore-black" role="switch" checked>
+                </label>
+                <label class="fill-control">
+                  <span class="fill-control-text">Close small gaps <small>Bridge breaks in outlines</small></span>
+                  <input type="checkbox" id="gap-close" role="switch">
+                </label>
+              </div>
+            </details>
+          </div>
           <div class="swatches" id="swatches" aria-label="Preset colors"></div>
           <label class="custom-color">
             <input type="color" id="color-input" value="#a78bfa" aria-label="Custom color">
             <span>Custom color</span>
             <span class="color-value" id="color-value">#A78BFA</span>
-          </label>
-          <label class="gap-control">
-            <span class="gap-text">Close small gaps <small>Bridge breaks in outlines</small></span>
-            <input type="checkbox" id="gap-close" role="switch">
           </label>
         </section>
 

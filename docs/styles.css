@@ -17,7 +17,7 @@ button, input { font: inherit; }
 a { color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-button:focus-visible, a:focus-visible, input:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid #7049bc;
   outline-offset: 3px;
 }
@@ -84,6 +84,39 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   margin: 0 0 .85rem;
 }
 .tool-card h2 svg { color: var(--accent); }
+.palette-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .65rem;
+}
+.palette-heading h2 { margin: 0; }
+.fill-settings { position: relative; }
+.fill-settings summary {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.fill-settings summary::-webkit-details-marker { display: none; }
+.fill-settings summary:hover, .fill-settings[open] summary { background: #f3edfc; }
+.fill-settings-panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + .4rem);
+  right: 0;
+  width: 12.5rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--panel);
+  box-shadow: 0 .45rem 1.25rem #261d3d22;
+}
 .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; }
 .swatch {
   border: 1px solid #261d3d28;
@@ -127,19 +160,21 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
 .custom-color input::-webkit-color-swatch { border: 1px solid #261d3d28; border-radius: .35rem; }
 .custom-color input::-moz-color-swatch { border: 1px solid #261d3d28; border-radius: .35rem; }
 .color-value { margin-left: auto; color: var(--muted); font: 580 .74rem ui-monospace, monospace; }
-.gap-control {
-  margin-top: .8rem;
-  padding-top: .8rem;
-  border-top: 1px solid var(--line);
+.fill-control {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: .5rem;
   cursor: pointer;
 }
-.gap-text { font-weight: 650; font-size: .84rem; }
-.gap-text small { display: block; margin-top: .17rem; font-size: .75rem; font-weight: 450; color: var(--muted); }
-.gap-control input {
+.fill-control + .fill-control {
+  margin-top: .65rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+}
+.fill-control-text { font-weight: 650; font-size: .84rem; }
+.fill-control-text small { display: block; margin-top: .17rem; font-size: .75rem; font-weight: 450; color: var(--muted); }
+.fill-control input {
   appearance: none;
   width: 2.3rem;
   height: 1.33rem;
@@ -151,7 +186,7 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   background: #ede9f2;
   cursor: pointer;
 }
-.gap-control input::before {
+.fill-control input::before {
   content: "";
   position: absolute;
   top: .145rem;
@@ -161,8 +196,8 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   border-radius: 50%;
   background: #786e8b;
 }
-.gap-control input:checked { background: #744cc0; border-color: #744cc0; }
-.gap-control input:checked::before { left: 1.15rem; background: #fff; }
+.fill-control input:checked { background: #744cc0; border-color: #744cc0; }
+.fill-control input:checked::before { left: 1.15rem; background: #fff; }
 
 .page-list {
   display: grid;
@@ -341,13 +376,9 @@ svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; vertical-align: middle; }
   .workspace { display: flex; flex-direction: column; gap: .8rem; }
   .tools { display: contents; }
   .palette-card, .artwork, .pages-card, .template-link { width: 100%; }
-  .palette-card { order: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
-  .palette-card h2 { grid-column: 1 / -1; margin-bottom: 0; }
-  .swatches { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .palette-card { order: 0; }
+  .swatches { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .swatch { min-height: 1.65rem; }
-  .custom-color { margin: 0; min-width: 0; }
-  .gap-control { margin: 0; padding: 0 0 0 .45rem; border: 0; }
-  .gap-text small { display: none; }
   .artwork { order: 2; }
   .artwork-bar { padding-left: .8rem; min-height: 3.25rem; }
   .artwork-stage { min-height: 14rem; }
